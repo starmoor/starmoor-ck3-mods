@@ -4,5 +4,5 @@ tags={
 	"Character Interactions"
 }
 name="一键科举 Pass merit exam"
-supported_version="1.18.*"
+supported_version="1.21.*"
 remote_file_id="3597169709"

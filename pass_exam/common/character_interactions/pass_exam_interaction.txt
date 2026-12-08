@@ -1,4 +1,4 @@
-# 通过乡试
+﻿# 通过乡试
 pass_provincial_exam_interaction = {
     interface_priority = 1
     use_diplomatic_range = no

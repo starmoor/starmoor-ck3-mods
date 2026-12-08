@@ -1,2 +1,2 @@
-pass_provincial_exam_effect = {
+﻿pass_provincial_exam_effect = {
 }

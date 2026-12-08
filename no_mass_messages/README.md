@@ -13,7 +13,7 @@
 
 涉及文件：
 
- - common/character_interactions/00_prison_interactions.txt
+ - common/messages/00_messages.txt
  - common/messages/01_court_messages.txt
  - common/messages/07_ep3_messages.txt
 
@@ -36,7 +36,7 @@ Less notification
 
 Files involved:
 
- - common/character_interactions/00_prison_interactions.txt
+ - common/messages/00_messages.txt
  - common/messages/01_court_messages.txt
  - common/messages/07_ep3_messages.txt
 
@@ -59,7 +59,7 @@ Files involved:
 
 Задействованные файлы:
 
- - common/character_interactions/00_prison_interactions.txt
+ - common/messages/00_messages.txt
  - common/messages/01_court_messages.txt
  - common/messages/07_ep3_messages.txt
 
@@ -82,7 +82,7 @@ Files involved:
 
 関連ファイル：
 
- - common/character_interactions/00_prison_interactions.txt
+ - common/messages/00_messages.txt
  - common/messages/01_court_messages.txt
  - common/messages/07_ep3_messages.txt
 
@@ -105,6 +105,6 @@ Files involved:
 
 관련 파일:
 
- - common/character_interactions/00_prison_interactions.txt
+ - common/messages/00_messages.txt
  - common/messages/01_court_messages.txt
  - common/messages/07_ep3_messages.txt

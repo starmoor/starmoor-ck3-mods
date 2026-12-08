@@ -1,4 +1,4 @@
-# 选择官途
+﻿# 选择官途
 choose_career_interaction = {
     interface_priority = 5
     use_diplomatic_range = no

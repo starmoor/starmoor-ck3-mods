@@ -1,0 +1,31 @@
+
+# common/messages/01_court_messages.txt
+# Override
+event_prison_neutral = {
+	icon = "prison"
+	title = event_message_title
+	desc = event_message_effect
+	style = neutral
+	message_filter_type = event_outcome
+	combine_into_one = yes
+}
+
+# common/messages/07_ep3_messages.txt
+msg_governor_candidate_promoted_leading = {
+	icon = "governor"
+	title = msg_governor_candidate_promoted_leading
+	desc = msg_governor_candidate_promoted_leading_desc
+	style = good
+	message_filter_type = appointment_candidacy
+	combine_into_one = yes
+}
+
+# common/messages/07_ep3_messages.txt
+msg_governor_candidate_demoted_leading = {
+	icon = "governor"
+	title = msg_governor_candidate_demoted_leading
+	desc = msg_governor_candidate_demoted_leading_desc
+	style = bad
+	message_filter_type = appointment_candidacy
+	combine_into_one = yes
+}

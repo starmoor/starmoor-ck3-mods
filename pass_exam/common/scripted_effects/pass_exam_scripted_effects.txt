@@ -1,0 +1,2 @@
+pass_provincial_exam_effect = {
+}

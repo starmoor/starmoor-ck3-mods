@@ -1,0 +1,5 @@
+﻿l_simp_chinese:
+ pass_exam_interaction:0 "一键科举"
+ pass_provincial_exam_interaction:0 "通过乡试"
+ pass_metropolitan_exam_interaction:0 "通过会试"
+ pass_palace_exam_interaction:0 "通过殿试"

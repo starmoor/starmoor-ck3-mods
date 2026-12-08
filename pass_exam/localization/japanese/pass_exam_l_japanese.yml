@@ -1,0 +1,5 @@
+﻿l_japanese:
+ pass_exam_interaction:0 "試験に合格"
+ pass_provincial_exam_interaction:0 "郷試に合格"
+ pass_metropolitan_exam_interaction:0 "会試に合格"
+ pass_palace_exam_interaction:0 "殿試に合格"

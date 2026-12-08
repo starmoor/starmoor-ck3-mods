@@ -1,0 +1,127 @@
+# 选择官途
+choose_career_interaction = {
+    interface_priority = 5
+    use_diplomatic_range = no
+    ignores_pending_interaction_block = yes
+    common_interaction = yes
+    auto_accept = yes
+    icon = palace_examination
+
+    ai_will_do = {
+		base = 0
+	}
+
+    is_available = {
+        has_tgp_dlc_trigger = yes
+    }
+
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+        scope:recipient = {
+            government_allows = merit
+            this != top_liege
+        }
+    }
+    # 选择文官官途
+    send_option = {
+		flag = civilian_career
+        localization = tgp_choose_career_path_civilian_name
+        current_description = tgp_choose_career_path_civilian_desc
+    }
+    # 选择武将官途
+    send_option = {
+        flag = military_career
+        localization = tgp_choose_career_path_military_name
+        current_description = tgp_choose_career_path_military_desc
+    }
+
+	on_accept = {
+        # 选择文官官途
+        if = {
+            limit = { scope:civilian_career = yes }
+            scope:recipient = {
+                set_variable = {
+                    name = appointment_trait_override
+                    value = trait:education_stewardship_1
+                }
+            }
+        }
+        # 选择武将官途
+        if = {
+            limit = { scope:military_career = yes }
+            scope:recipient = {
+                set_variable = {
+                    name = appointment_trait_override
+                    value = trait:education_martial_1
+                }
+            }
+        }
+    }
+}
+
+# 管理任命
+manage_appointment_interaction = {
+    interface_priority = 5
+    use_diplomatic_range = no
+    ignores_pending_interaction_block = yes
+    common_interaction = yes
+    auto_accept = yes
+    icon = palace_examination
+
+    ai_will_do = {
+		base = 0
+	}
+
+    is_available = {
+        has_tgp_dlc_trigger = yes
+    }
+    
+    is_shown = {
+        scope:actor = {
+            is_ai = no
+        }
+        scope:recipient = {
+            government_allows = merit
+            this != top_liege
+        }
+    }
+
+    # 恢复接受任命
+    send_option = {
+        flag = resume_appointment
+        localization = tgp_refuse_appointments_decision_confirm_accept
+        current_description = tgp_refuse_appointments_decision_accept_desc
+    }
+
+    # 拒绝未来任命
+    send_option = {
+        flag = refuse_appointment
+        localization = tgp_refuse_appointments_decision
+        current_description = tgp_refuse_appointments_decision_refuse_desc
+    }
+
+    on_accept = {
+        # 恢复接受任命
+        if = {
+            limit = { scope:resume_appointment = yes }
+            scope:recipient = {
+                clear_appointment_timeout = yes
+            }
+        }
+        # 拒绝未来任命
+        if = {
+            limit = { scope:refuse_appointment = yes }
+            scope:recipient = {
+                set_appointment_timeout = {
+                    years = 150 # I.e. we make it pseudo-permanent
+                    desc = appointment_timeout_desc_refusing
+                }
+            }
+        }
+    }
+}
+
+
+

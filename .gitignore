@@ -1,0 +1,13 @@
+# 只跟踪公开的 mod 目录与仓库元文件
+/*
+!/.gitignore
+!/.github/
+!/README.md
+!/LICENSE
+!/career_managment/
+!/no_mass_messages/
+!/pass_exam/
+!/trigger_dynastic_cycle_decisions/
+
+.DS_Store
+*/AboutMod

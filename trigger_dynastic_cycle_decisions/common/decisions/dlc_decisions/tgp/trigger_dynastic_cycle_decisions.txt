@@ -1,0 +1,453 @@
+enhanced_favored_movement_consults_heaven_decision = {
+	decision_group_type = dynastic_cycle
+	title = enhanced_favored_movement_consults_heaven_decision
+	desc = favored_movement_consults_heaven_decision_desc
+	selection_tooltip = favored_movement_consults_heaven_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
+	}
+	sort_order = 80
+
+	is_shown = {
+		has_tgp_dlc_trigger = yes
+		any_character_situation = {
+			situation_type = dynastic_cycle
+			NOT = { situation_current_phase = situation_dynastic_cycle_phase_chaos }
+		}
+		top_participant_group:dynastic_cycle ?= {
+			NOT = { participant_group_type = other_rulers }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		custom_tooltip = {
+			text = can_consult_heaven_tt
+			OR = {
+				AND = {
+					is_any_movement_leader = yes
+					top_participant_group:dynastic_cycle ?= {
+						exists = var:movement_favored
+						var:movement_leader ?= root
+					}
+				}
+				has_title = title:h_china
+				has_title = title:e_minister_chancellor
+			}
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_CONSULT_HEAVEN"
+		show_from_start = yes
+
+		item = {
+			value = positive_advancement_catalyst
+			current_description = positive_advancement_catalyst_desc
+			localization = positive_advancement_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_advancement.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					NOT = { situation_current_phase = situation_dynastic_cycle_phase_stability_advancement }
+				}
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = positive_advancement_catalyst_tt
+					root = {
+						top_participant_group:dynastic_cycle ?= {
+							OR = {
+								participant_group_type = advancement_movement
+								participant_group_type = hegemon_ruler
+							}
+						}
+					}
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+		item = {
+			value = negative_advancement_catalyst
+			current_description = negative_advancement_catalyst_desc
+			localization = negative_advancement_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_advancement.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					OR = {
+						situation_current_phase = situation_dynastic_cycle_phase_instability
+						situation_current_phase = situation_dynastic_cycle_phase_instability_conquest
+					}
+				}
+			}
+			is_valid = {
+				situation:dynastic_cycle ?= {
+					situation_top_has_catalyst = catalyst_movement_consulted_heaven_advancement_negative
+					trigger_if = {
+						limit = {
+							situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+						}
+						custom_tooltip = {
+							text = negative_advancement_catalyst_tt
+							root = {
+								top_participant_group:dynastic_cycle ?= {
+									OR = {
+										participant_group_type = advancement_movement
+										participant_group_type = hegemon_ruler
+									}
+								}
+							}
+						}
+					}
+					trigger_else = {
+						root = {
+							top_participant_group:dynastic_cycle ?= {
+								NOT = { participant_group_type = advancement_movement }
+							}
+						}
+					}
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+		item = {
+			value = positive_expansion_catalyst
+			current_description = positive_expansion_catalyst_desc
+			localization = positive_expansion_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_expansion.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					NOT = { situation_current_phase = situation_dynastic_cycle_phase_stability_expansion }
+				}
+			}
+			is_valid = {
+				situation:dynastic_cycle ?= {
+					trigger_if = {
+						limit = {
+							situation_current_phase = situation_dynastic_cycle_phase_stability_expansion
+						}
+						root = {
+							top_participant_group:dynastic_cycle ?= {
+								NOT = {	participant_group_type = expansion_movement }
+							}
+						}
+					}
+					trigger_else = {
+						custom_tooltip = {
+							text = positive_expansion_catalyst_tt
+							root = {
+								top_participant_group:dynastic_cycle ?= {
+									OR = {
+										participant_group_type = expansion_movement
+										participant_group_type = hegemon_ruler
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+		item = {
+			value = negative_expansion_catalyst
+			current_description = negative_expansion_catalyst_desc
+			localization = negative_expansion_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_expansion.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					OR = {
+						situation_current_phase = situation_dynastic_cycle_phase_instability
+						situation_current_phase = situation_dynastic_cycle_phase_instability_conquest
+					}
+				}
+			}
+			is_valid = {
+				situation:dynastic_cycle ?= {
+					situation_top_has_catalyst = catalyst_movement_consulted_heaven_expansion_negative
+					trigger_if = {
+						limit = {
+							situation_current_phase = situation_dynastic_cycle_phase_stability_expansion
+						}
+						custom_tooltip = {
+							text = negative_expansion_catalyst_tt
+							root = {
+								top_participant_group:dynastic_cycle ?= {
+									OR = {
+										participant_group_type = expansion_movement
+										participant_group_type = hegemon_ruler
+									}
+								}
+							}
+						}
+					}
+					trigger_else = {
+						root = {
+							top_participant_group:dynastic_cycle ?= {
+								NOT = {	participant_group_type = expansion_movement }
+							}
+						}
+					}
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+		item = {
+			value = positive_chaos_catalyst
+			current_description = positive_chaos_catalyst_desc
+			localization = positive_chaos_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_chaos.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					NOR = {
+						situation_current_phase = situation_dynastic_cycle_phase_stability_expansion
+						situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+					}
+				}
+			}
+			is_valid = {
+				situation:dynastic_cycle ?= {
+					situation_top_has_catalyst = catalyst_movement_consulted_heaven_chaos_positive
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+		item = {
+			value = negative_chaos_catalyst
+			current_description = negative_chaos_catalyst_desc
+			localization = negative_chaos_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_chaos.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					NOR = {
+						situation_current_phase = situation_dynastic_cycle_phase_stability_expansion
+						situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+					}
+				}
+			}
+			is_valid = {
+				situation:dynastic_cycle ?= {
+					situation_top_has_catalyst = catalyst_movement_consulted_heaven_chaos_negative
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+		item = {
+			value = positive_instability_catalyst
+			current_description = positive_instability_catalyst_desc
+			localization = positive_instability_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_instability.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					OR = {
+						situation_current_phase = situation_dynastic_cycle_phase_stability_expansion
+						situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+					}
+				}
+			}
+			is_valid = {
+				situation:dynastic_cycle ?= {
+					situation_top_has_catalyst = catalyst_movement_consulted_heaven_instability_positive
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+		item = {
+			value = negative_instability_catalyst
+			current_description = negative_instability_catalyst_desc
+			localization = negative_instability_catalyst_name
+			icon = "gfx/interface/icons/dynastic_cycle/dynastic_cycle_phase_instability.dds"
+			is_shown = {
+				situation:dynastic_cycle ?= {
+					OR = {
+						situation_current_phase = situation_dynastic_cycle_phase_stability_expansion
+						situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
+					}
+				}
+			}
+			is_valid = {
+				situation:dynastic_cycle ?= {
+					situation_top_has_catalyst = catalyst_movement_consulted_heaven_instability_negative
+				}
+			}
+			ai_chance = {
+				value = 0
+			}
+		}
+	}
+
+	cost = {
+		influence = {
+			value = monumental_influence_value
+		}
+	}
+
+	effect = {
+		top_participant_group:dynastic_cycle ?= {
+	        if = {
+	        	limit = {
+	        		participant_group_type = hegemon_ruler
+	        	}
+	        	situation:dynastic_cycle.situation_participant_group:pro_hegemon_movement = {
+					save_scope_as = actors_movement
+				}
+	        }
+	        else = {
+				save_scope_as = actors_movement
+		    }
+		}
+		# scope:actors_movement = {
+		# 	petition_change_movement_power_effect = {
+		# 		VALUE = -200
+		# 	}
+		# }
+		situation:dynastic_cycle ?= {
+			switch = {
+				trigger = yes
+				scope:positive_advancement_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_advancement_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_advancement_positive
+						}
+					}
+					else_if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_instability_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_instability_positive
+						}
+					}
+					else_if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_chaos_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_chaos_positive
+						}
+					}
+				}
+				scope:negative_advancement_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_advancement_negative
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_advancement_negative
+						}
+					}
+				}
+				scope:positive_expansion_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_expansion_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_expansion_positive
+						}
+					}
+					else_if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_instability_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_instability_positive
+						}
+					}
+					else_if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_chaos_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_chaos_positive
+						}
+					}
+				}
+				scope:negative_expansion_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_expansion_negative
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_expansion_negative
+						}
+					}
+				}
+				scope:positive_chaos_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_chaos_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_chaos_positive
+						}
+					}
+				}
+				scope:negative_chaos_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_chaos_negative
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_chaos_negative
+						}
+					}
+				}
+				scope:positive_instability_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_instability_positive
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_instability_positive
+						}
+					}
+				}
+				scope:negative_instability_catalyst = {
+					if = {
+						limit = {
+							situation_top_has_catalyst = catalyst_movement_consulted_heaven_instability_negative
+						}
+						while = {
+							count = 10
+							trigger_situation_catalyst = catalyst_movement_consulted_heaven_instability_negative
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}

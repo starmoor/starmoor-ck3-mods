@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.21)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release-mods:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Determine tag
+        id: meta
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "tag=${{ inputs.tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Package CK3 mods
+        run: |
+          mkdir -p dist
+          STAGE="$(mktemp -d)"
+          for mod in career_managment no_mass_messages pass_exam trigger_dynastic_cycle_decisions; do
+            rm -rf "$STAGE"/*
+            cp -R "$mod" "$STAGE/$mod"
+            rm -rf "$STAGE/$mod/AboutMod" "$STAGE/$mod/.DS_Store"
+            find "$STAGE/$mod" -name '.DS_Store' -delete
+
+            # Strip [DEV] suffix and remote_file_id for clean manual local install
+            sed -E \
+              -e 's/ \[DEV\]"$/"/' \
+              -e '/^remote_file_id=/d' \
+              "$mod/descriptor.mod" > "$STAGE/$mod/descriptor.mod"
+
+            cp "$STAGE/$mod/descriptor.mod" "$STAGE/$mod.mod"
+            printf 'path="mod/%s"\n' "$mod" >> "$STAGE/$mod.mod"
+
+            (cd "$STAGE" && zip -rq "$GITHUB_WORKSPACE/dist/${mod}.zip" "$mod" "${mod}.mod")
+          done
+          rm -rf "$STAGE"
+
+      - name: Generate SHA256SUMS
+        run: |
+          (cd dist && sha256sum * > SHA256SUMS.txt)
+          cat dist/SHA256SUMS.txt
+
+      - name: Publish CK3 Mods Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+        run: |
+          NOTES_FILE="$(mktemp)"
+          {
+            echo "## 附件说明 / Release Assets"
+            echo ""
+            echo "- \`career_managment.zip\` / \`no_mass_messages.zip\` / \`pass_exam.zip\` / \`trigger_dynastic_cycle_decisions.zip\`：CK3 手动安装包（直接解压到 CK3 本地 \`mod/\` 目录即可）。"
+            echo "- \`SHA256SUMS.txt\`：全部发布文件的 SHA-256 校验值。"
+          } > "$NOTES_FILE"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+          else
+            gh release create "$TAG" dist/* \
+              --title "$TAG" \
+              --notes-file "$NOTES_FILE" \
+              --generate-notes
+          fi
+          rm -f "$NOTES_FILE"

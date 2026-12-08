@@ -1,110 +1,53 @@
-# 增强的影响王朝兴衰决议
+# Enhanced Shape the Dynastic Cycle Decision — 实现原理与说明
 
-新增了一个决议，1 次相当于触发 10 次原有的“影响王朝兴衰”决议，
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3600469877) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-## 使用方法
+当前适配版本：`1.21.*`（需《溥天之下》DLC）。
 
-“决议“ - ”王朝兴衰决议“组 - ”增强的影响王朝兴衰“
+## 实现原理
 
-## 兼容性
+在原版「王朝兴衰决议」（`dynastic_cycle`）分组中新增独立决议 `enhanced_favored_movement_consults_heaven_decision`。它完整沿用原版「影响王朝兴衰」决议（`favored_movement_consults_heaven_decision`）的触发条件、多选弹窗控件（`decision_view_widget_generic_multichoice_with_effects`）、8 组催化剂选项及影响力消耗（`monumental_influence_value`），唯一区别在于执行效果中对每个 `trigger_situation_catalyst` 包裹了一层 10 次循环：
 
-不涉及任何文件覆盖，不存在兼容性问题。
-
-## Q&A
-
-### AI 会使用吗？
-
-不会
-
-如有问题，烦请反馈。
-
-# Enhanced Shape the Dynastic Cycle decision
-
-Adds a new decision that triggers the equivalent of 10 instances of the original "Shape the Dynastic Cycle" decision in one action.
-
-## Usage
-
-"Decisions" - "Dynastic Cycle Decisions" group - "Enhanced Shape the Dynastic Cycle"
-
-## Compatibility
-
-No file overwrites are involved, ensuring full compatibility with other mods.
-
-## Crash
-
-Should not be an issue with this mod.
-
-There was a save file that crashed when accidentally opening `DynasticCycleWindow`. Analysis of exception.txt revealed a null pointer exception during `ParticipantsData` sorting process, which should not be an issue with this mod.
-
-Principle: Just wraps a loop around the original decision and removes AI tendency related code.
-
-```
+```pdx
 while = {
     count = 10
-    trigger_situation_catalyst = catalyst_movement_consulted_heaven_advancement_negative
+    trigger_situation_catalyst = catalyst_movement_consulted_heaven_advancement_positive
 }
 ```
 
-If you encounter any issues, please provide feedback.
+AI 不会使用该决议：决议顶层设置 `ai_check_interval = 0`、`ai_will_do = { base = 0 }`，并在 `is_shown` 首行以 `is_ai = no` 截断，各子选项 `ai_chance = 0`。
+
+## 文件结构与兼容性
+
+- `common/decisions/dlc_decisions/tgp/trigger_dynastic_cycle_decisions.txt`：新增增强版决议定义。
+- `localization/{simp_chinese,english,japanese,korean}/enhanced_dynastic_cycle_decisions_l_*.yml`：四语决议名称（选项与提示文案复用原版 key）。
+
+纯新增文件，**不覆盖任何原版文件**，与原版决议共存，原则上与任意 Mod 兼容。
 
 ---
 
-# 強化された王朝の循環を導く
+# English
 
-新しい決議を追加し、1回で元の「王朝の循環を導く」決議の10回分に相当する効果を発動します。
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3600469877) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-## 使用方法
+Supported game version: `1.21.*` (requires *All Under Heaven* DLC).
 
-「決断」 - 「王朝の循環の決断」グループ - 「強化された王朝の循環を導く」
+## How It Works
 
-## 互換性
+Adds a standalone decision `enhanced_favored_movement_consults_heaven_decision` under the `dynastic_cycle` decision group. It mirrors the vanilla `favored_movement_consults_heaven_decision` triggers, multichoice widget (`decision_view_widget_generic_multichoice_with_effects`), all 8 catalyst options, and influence cost (`monumental_influence_value`), wrapping each `trigger_situation_catalyst` call in a 10× loop:
 
-ファイルの上書きはなく、他のMODとの互換性に問題はありません。
-
-## クラッシュ
-
-本MODの問題ではないはずです。
-
-あるセーブデータで、`DynasticCycleWindow`を誤って開いたときにクラッシュが発生しました。exception.txtの分析により、`ParticipantsData`のソート処理中にヌルポインタ例外が発生していることが判明しましたが、これは本MODの問題ではないはずです。
-
-原理：元の決議の上にループを追加し、AI傾向に関するコードを削除しました。
-
-```
+```pdx
 while = {
     count = 10
-    trigger_situation_catalyst = catalyst_movement_consulted_heaven_advancement_negative
+    trigger_situation_catalyst = catalyst_movement_consulted_heaven_advancement_positive
 }
 ```
 
-問題が発生した場合は、フィードバックをお願いします。
+AI never evaluates or takes this decision (`ai_check_interval = 0`, `is_ai = no` at the top of `is_shown`, `ai_will_do = { base = 0 }`, and `ai_chance = 0` on every item).
 
----
+## Files & Compatibility
 
-# 강화된 왕조 주기 형성
+- `common/decisions/dlc_decisions/tgp/trigger_dynastic_cycle_decisions.txt`: Defines the enhanced decision.
+- `localization/{simp_chinese,english,japanese,korean}/enhanced_dynastic_cycle_decisions_l_*.yml`: 4-language decision title (option and tooltip texts reuse vanilla keys).
 
-새로운 결의를 추가하며, 1회로 기존 "왕조 주기 형성" 결의의 10회에 해당하는 효과를 발동합니다.
-
-## 사용 방법
-
-"결단" - "왕조 주기 결단" 그룹 - "강화된 왕조 주기 형성"
-
-## 호환성
-
-파일 덮어쓰기가 없어 다른 모드와의 호환성 문제가 없습니다.
-
-## 충돌
-
-본 모드의 문제가 아닌 것으로 보입니다.
-
-어떤 저장 파일에서 `DynasticCycleWindow`를 실수로 열었을 때 충돌이 발생했습니다. exception.txt 분석 결과 `ParticipantsData` 정렬 과정에서 널 포인터 예외가 발생하는 것으로 확인되었으나, 이는 본 모드의 문제가 아닌 것으로 보입니다.
-
-원리: 기존 결의 위에 루프를 추가하고 AI 경향 관련 코드를 삭제했습니다.
-
-```
-while = {
-    count = 10
-    trigger_situation_catalyst = catalyst_movement_consulted_heaven_advancement_negative
-}
-```
-
-문제가 발생하면 피드백을 제공해 주세요.
+Purely additive with **zero vanilla file overrides**; coexists with the vanilla decision and is compatible with other mods.

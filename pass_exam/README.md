@@ -1,53 +1,51 @@
-# 一键科举
+# 一键科举 (`pass_exam`) — 实现原理与说明
 
-春风得意马蹄疾，一日看尽长安花。
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3597169709) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-一键通过角色的科举考试(包括亲族)，节省你的生命。
+当前适配版本：`1.21.*`（需《溥天之下》DLC）。
 
-## 使用方法
+## 实现原理
 
-右键人物
+原版科举考试需要通过活动事件链逐级完成。本 Mod 将各级科举的通过结算提取为独立的 scripted effects，并通过 4 个玩家专属的角色右键互动直接触发：
 
-## 兼容性
+- **分步互动**（`pass_provincial_exam_interaction`、`pass_metropolitan_exam_interaction`、`pass_palace_exam_interaction`）：按乡试 → 会试 → 殿试顺序逐级解锁，通过对应考试后直接授予原版 character flag（`passed_*_exam`）、角色修正（`tgp_passed_*_exam_modifier`）、角色记忆（`passed_*_exam_memory`）以及高分档的影响力与功绩奖励。
+- **一键科举**（`pass_exam_interaction`）：按童子试 → 乡试 → 会试 → 殿试的顺序依次检查 `has_character_flag`，仅补发尚未通过的阶段。
 
-不涉及任何文件覆盖，不存在兼容性问题。
+四级结算逻辑统一封装在 `common/scripted_effects/pass_exam_scripted_effects.txt` 中（`pass_child_exam_effect`、`pass_provincial_exam_effect`、`pass_metropolitan_exam_effect`、`pass_palace_exam_effect`）。其中殿试通过 `$MERIT$` 参数区分单考（`4000`）与一键科举（`24000`）。
 
-# Pass examinations
+所有互动均限制为玩家操作（`scope:actor = { is_ai = no }`、`ai_will_do = 0`），目标需为非最高领主的贤能制角色（`government_allows = merit`）。
 
-Pass all merit examinations (including relatives) with one click, saving your life.
+## 文件结构与兼容性
 
-## Usage Instructions
+- `common/character_interactions/pass_exam_interaction.txt`：4 个科举角色互动。
+- `common/scripted_effects/pass_exam_scripted_effects.txt`：4 级科举结算 scripted effects。
+- `localization/{simp_chinese,english,japanese,korean}/pass_exam_l_*.yml`：四语本地化。
 
-Right-click on the character
+纯新增文件，**不覆盖任何原版文件**，原则上与任意 Mod 兼容。
 
-## Compatibility
+---
 
-This does not involve any file overwriting, so there are no compatibility issues.
+# English
 
-# 시험 통과
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3597169709) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-봄풍덕에 의기양양하고 말족이 급하니,일일에 장안화를 다 거두어 구경하니라.
+Supported game version: `1.21.*` (requires *All Under Heaven* DLC).
 
-- 한 번의 클릭으로 모든 과거 시험(가족 포함)을 통과하여 시간을 절약합니다.
+## How It Works
 
-## 사용 방법
+Instead of running through the full vanilla examination activity chains, this mod extracts each exam's completion rewards into standalone scripted effects triggered via 4 player-only character right-click interactions:
 
-캐릭터를 우클릭하세요
+- **Step-by-step interactions** (`pass_provincial_exam_interaction`, `pass_metropolitan_exam_interaction`, `pass_palace_exam_interaction`): Unlock sequentially (Provincial → Metropolitan → Palace) and grant the vanilla character flags (`passed_*_exam`), modifiers (`tgp_passed_*_exam_modifier`), memories (`passed_*_exam_memory`), plus top-tier influence and merit rewards.
+- **One-click interaction** (`pass_exam_interaction`): Checks `has_character_flag` across Child → Provincial → Metropolitan → Palace exams and runs only the stages not yet passed.
 
-## 호환성
+All four reward blocks live in `common/scripted_effects/pass_exam_scripted_effects.txt` (`pass_child_exam_effect`, `pass_provincial_exam_effect`, `pass_metropolitan_exam_effect`, `pass_palace_exam_effect`). `pass_palace_exam_effect` accepts a `$MERIT$` parameter (`4000` for standalone Palace exam, `24000` for one-click).
 
-파일 덮어쓰기를 포함하지 않으므로 호환성 문제가 없습니다.
+All interactions are player-only (`scope:actor = { is_ai = no }`, `ai_will_do = 0`) and require *All Under Heaven* DLC plus a non-top-liege merit-based target (`government_allows = merit`).
 
-# 試験に合格
+## Files & Compatibility
 
-「春風得意、駿足疾、一日にして長安の花を尽く覧す」
+- `common/character_interactions/pass_exam_interaction.txt`: Defines the 4 character interactions.
+- `common/scripted_effects/pass_exam_scripted_effects.txt`: Shared reward scripted effects.
+- `localization/{simp_chinese,english,japanese,korean}/pass_exam_l_*.yml`: 4-language localisation.
 
-- ワンクリックですべての科挙試験(親族を含む)に合格し、時間を節約します。
-
-## 使い方
-
-キャラクターを右クリック
-
-## 互換性
-
-ファイルの上書きを含まないため、互換性の問題はありません。
+Purely additive with **zero vanilla file overrides**; compatible with other mods.

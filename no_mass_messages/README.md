@@ -1,110 +1,57 @@
-# 合并囚犯消息
+# Combined Prisoner Messages (`no_mass_messages`) — 实现原理与说明
 
-以下消息弹窗只保留 1 个：
- - 批量处决
- - 释放囚犯
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3599391954) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-根据建议补充了：
-任命候选资格：
- - 继承上落入下风
- - 第一继承顺位
+当前适配版本：`1.21.*`。
 
-## 兼容性
+## 实现原理
 
-涉及文件：
+CK3 消息系统（`common/messages/`）支持按消息类型设置 `combine_into_one = yes`，开启后同一时刻高频触发的同类弹窗会被引擎合并为 1 条。
 
- - common/messages/00_messages.txt
- - common/messages/01_court_messages.txt
- - common/messages/07_ep3_messages.txt
+本 Mod 采用**最小化单条目覆盖**方案，不覆盖任何角色互动文件（如 `00_prison_interactions.txt`），仅在独立文件 `common/messages/nmm_override_messages.txt` 中为以下 4 个原版消息类型开启 `combine_into_one = yes`：
 
----
+| 消息类型 | 原始定义文件 | 对应场景 |
+| --- | --- | --- |
+| `event_toast_effect_neutral` | `common/messages/00_messages.txt` | 批量释放囚犯等中性 toast 通知 |
+| `event_prison_neutral` | `common/messages/01_court_messages.txt` | 批量处决等监狱中性通知 |
+| `msg_governor_candidate_promoted_leading` | `common/messages/07_ep3_messages.txt` | 任命候选进入第一顺位 |
+| `msg_governor_candidate_demoted_leading` | `common/messages/07_ep3_messages.txt` | 任命候选在继承中落入下风 |
 
-# Combined Prisoner Messages
+> **为什么不修改 `00_prison_interactions.txt`？**  
+> 早期版本曾通过覆盖 `release_from_prison_interaction` 来改用自定义消息类型，但该互动逻辑长达数百行且随版本频繁调整，容易因原版更新导致交互失效（例如此前「协商释放 → 招募」不生效）。改为直接覆盖 `event_toast_effect_neutral` 后，互动逻辑完全交由原版执行，彻底避免版本漂移与互动冲突。
 
-Only keeps 1 message popup for:
- - Mass execution
- - Releasing prisoners
+## 文件结构与兼容性
 
-Added based on suggestions:
-Appointment candidacy:
- - Losing title in succession
- - First in line of succession
+- `common/messages/nmm_override_messages.txt`：覆盖上述 4 条消息定义（共 42 行）。
 
-Less notification
-
-## Compatibility
-
-Files involved:
-
- - common/messages/00_messages.txt
- - common/messages/01_court_messages.txt
- - common/messages/07_ep3_messages.txt
+因按条目加载而非整文件替换，**仅在有其他 Mod 同时修改这 4 个同名消息条目时**才存在覆盖顺序差异；与所有修改角色互动或决议的 Mod 完全兼容。
 
 ---
 
-# Объединенные сообщения о заключенных
+# English
 
-Сохраняет только 1 всплывающее сообщение для:
- - Массовые казни
- - Освобождение заключенных
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3599391954) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-Добавлено по предложениям:
-Кандидатура на назначение:
- - Потеря титула в наследовании
- - Первый в очереди наследования
+Supported game version: `1.21.*`.
 
-Меньше уведомлений
+## How It Works
 
-## Совместимость
+CK3's message system (`common/messages/`) supports `combine_into_one = yes` per message type, collapsing rapid-fire notifications of the same type into a single popup.
 
-Задействованные файлы:
+Rather than overriding any character interaction files (such as `00_prison_interactions.txt`), this mod uses a **minimal per-entry override** in `common/messages/nmm_override_messages.txt` to enable `combine_into_one = yes` on four vanilla message types:
 
- - common/messages/00_messages.txt
- - common/messages/01_court_messages.txt
- - common/messages/07_ep3_messages.txt
+| Message Type | Vanilla Source File | Triggered By |
+| --- | --- | --- |
+| `event_toast_effect_neutral` | `common/messages/00_messages.txt` | Mass prisoner release and other neutral event toasts |
+| `event_prison_neutral` | `common/messages/01_court_messages.txt` | Mass execution and other neutral prison notifications |
+| `msg_governor_candidate_promoted_leading` | `common/messages/07_ep3_messages.txt` | Appointment candidacy: first in line |
+| `msg_governor_candidate_demoted_leading` | `common/messages/07_ep3_messages.txt` | Appointment candidacy: losing title in succession |
 
----
+> **Why not override `00_prison_interactions.txt`?**  
+> Earlier versions overrode `release_from_prison_interaction` to swap its message type. Because that interaction is hundreds of lines long and changes across patches, overriding it caused regressions (such as Negotiate Release → Recruit failing). Overriding `event_toast_effect_neutral` directly keeps all vanilla interaction logic untouched.
 
-# 囚人メッセージ統合
+## Files & Compatibility
 
-以下のメッセージポップアップを1つのみ保持します：
- - 一括処刑
- - 囚人解放
+- `common/messages/nmm_override_messages.txt`: Overrides only the 4 message entries above (42 lines total).
 
-提案に基づき追加：
-任命候補資格：
- - 継承で不利になる
- - 第一継承順位
-
-通知を減らす
-
-## 互換性
-
-関連ファイル：
-
- - common/messages/00_messages.txt
- - common/messages/01_court_messages.txt
- - common/messages/07_ep3_messages.txt
-
----
-
-# 결합된 포로 메시지
-
-다음 메시지 팝업을 1개만 유지합니다:
- - 대량 처형
- - 포로 석방
-
-제안에 따라 추가:
-임명 후보 자격:
- - 계승에서 불리해짐
- - 첫 번째 계승 순위
-
-알림 감소
-
-## 호환성
-
-관련 파일:
-
- - common/messages/00_messages.txt
- - common/messages/01_court_messages.txt
- - common/messages/07_ep3_messages.txt
+Uses per-entry overrides rather than replacing whole vanilla files. Only conflicts if another mod modifies the exact same 4 message keys; fully compatible with interaction and decision mods.

@@ -1,110 +1,45 @@
-# 快速官途和任命管理
+# Quick Career Management — 实现原理与说明
 
-1. 在人物右键目录中新增加两个选项来方便管理任命：
+[English](#english) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3598735569) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-- 在文官路径、武官路径中切换
-- 在接受任命、拒绝任命中切换
+当前适配版本：`1.21.*`（需《溥天之下》DLC）。
 
-2. 仅是在现存有关决议和互动的基础，把限制进行了简化。
+## 实现原理
 
-## 使用方法
+原版切换文官/武官路径与接受/拒绝任命分散在多处决议与互动中，且附带冷却、身份或地点限制。本 Mod 通过新增两个独立的角色右键互动，直接复用原版底层的变量与状态接口，跳过多余前置条件：
 
-右键人物
+- **`choose_career_interaction`（选择官途）**：通过互斥选项（`send_options_exclusive = yes`）直接设置目标角色的 `appointment_trait_override` 变量——文官路径写入 `trait:education_stewardship_1`，武官路径写入 `trait:education_martial_1`。
+- **`manage_appointment_interaction`（管理任命）**：通过互斥选项调用原版任命超时接口——恢复接受调用 `clear_appointment_timeout = yes`，拒绝未来任命调用 `set_appointment_timeout = { years = 150 }`（与原版一致的伪永久机制）。
 
-## 保留的限制条件
+两个互动均设置 `auto_accept = yes`、`use_diplomatic_range = no`、`ignores_pending_interaction_block = yes`，仅对玩家可见（`scope:actor = { is_ai = no }`）且 `ai_will_do = 0`；保留的前置条件仅为《溥天之下》DLC（`has_tgp_dlc_trigger = yes`）与目标角色属于非最高领主的贤能制政体（`government_allows = merit`、`this != top_liege`）。
 
-- 溥天之下 DLC
-- 目标角色需要：
-    - 非最高领主
-    - 贤能制政体（天朝制、贤能制）
+## 文件结构与兼容性
 
+- `common/character_interactions/career_management_interaction.txt`：新增两个角色互动。
+- `localization/{simp_chinese,english,japanese,korean}/career_management_l_*.yml`：四语标题与说明（选项文案直接复用原版 key）。
 
-## 兼容性
-
-由于不涉及任何文件覆盖只是新增，不应有兼容性问题。
+纯新增文件，**不覆盖任何原版文件**，原则上与任意 Mod 兼容。
 
 ---
 
-# English Version
+# English
 
-## Quick Career Management
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3598735569) · [GitHub](https://github.com/starmoor/starmoor-ck3-mods)
 
-1. Adds two new options to the character right-click menu for easy appointment management:
+Supported game version: `1.21.*` (requires *All Under Heaven* DLC).
 
-- Switch between civilian path and military path
-- Switch between accepting appointments and refusing appointments
+## How It Works
 
-2. Simplifies restrictions based on existing decisions and interactions.
+Vanilla splits career path switching and appointment refusal across separate decisions and interactions with extra cooldowns and restrictions. This mod adds two standalone character right-click interactions that invoke the same underlying vanilla state directly:
 
-### Usage
+- **`choose_career_interaction`**: Uses mutually exclusive options (`send_options_exclusive = yes`) to set `appointment_trait_override` on the target character (`trait:education_stewardship_1` for civilian path, `trait:education_martial_1` for military path).
+- **`manage_appointment_interaction`**: Uses mutually exclusive options to call `clear_appointment_timeout = yes` (accept appointments) or `set_appointment_timeout = { years = 150 }` (pseudo-permanent refusal, matching vanilla).
 
-Right-click on character
+Both interactions set `auto_accept = yes`, `use_diplomatic_range = no`, `ignores_pending_interaction_block = yes`, and are player-only (`scope:actor = { is_ai = no }`, `ai_will_do = 0`). The only retained conditions are the *All Under Heaven* DLC (`has_tgp_dlc_trigger = yes`) and a non-top-liege merit-based target (`government_allows = merit`, `this != top_liege`).
 
-### Remaining Restrictions
+## Files & Compatibility
 
-- "Under Heaven" DLC required
-- Target character requirements:
-    - Not the highest liege
-    - Merit-based government systems (Celestial Empire, Meritocracy)
+- `common/character_interactions/career_management_interaction.txt`: Defines the two new interactions.
+- `localization/{simp_chinese,english,japanese,korean}/career_management_l_*.yml`: 4-language localisation (option labels reuse vanilla keys).
 
-### Compatibility
-
-Since no files are overwritten, only additions, there should be no compatibility issues.
-
----
-
-# 日本語版
-
-## 快速官途と任命管理
-
-1. キャラクターの右クリックメニューに2つの新しいオプションを追加し、任命管理を容易にします：
-
-- 文官パスと武官パスの切り替え
-- 任命受諾と任命拒否の切り替え
-
-2. 既存の決定とインタラクションに基づいて制限を簡素化します。
-
-### 使用方法
-
-キャラクターを右クリック
-
-### 残存制限条件
-
-- 溥天之下 DLC が必要
-- 対象キャラクター要件：
-    - 最高領主ではない
-    - 賢能制政体（天朝制、賢能制）
-
-### 互換性
-
-ファイルの上書きはなく追加のみなので、互換性の問題はありません。
-
----
-
-# 한국어 버전
-
-## 빠른 관직 경로 및 임명 관리
-
-1. 캐릭터 우클릭 메뉴에 두 가지 새로운 옵션을 추가하여 임명 관리를 쉽게 합니다:
-
-- 문관 경로와 무관 경로 사이 전환
-- 임명 수락과 임명 거부 사이 전환
-
-2. 기존 결정과 상호작용을 기반으로 제한을 단순화합니다.
-
-### 사용 방법
-
-캐릭터 우클릭
-
-### 남아있는 제한 조건
-
-- "천하" DLC 필요
-- 대상 캐릭터 요구사항:
-    - 최고 영주가 아님
-    - 능력주의 정부 체제 (천조제, 능력주의)
-
-### 호환성
-
-파일 덮어쓰기가 없고 추가만 있으므로 호환성 문제가 없습니다.
-
-
+Purely additive with **zero vanilla file overrides**; compatible with other mods.

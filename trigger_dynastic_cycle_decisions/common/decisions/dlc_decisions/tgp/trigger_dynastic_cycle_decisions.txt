@@ -1,4 +1,4 @@
-enhanced_favored_movement_consults_heaven_decision = {
+﻿enhanced_favored_movement_consults_heaven_decision = {
 	decision_group_type = dynastic_cycle
 	title = enhanced_favored_movement_consults_heaven_decision
 	desc = favored_movement_consults_heaven_decision_desc
@@ -9,11 +9,11 @@ enhanced_favored_movement_consults_heaven_decision = {
 	sort_order = 80
 
 	is_shown = {
-		has_tgp_dlc_trigger = yes
 		any_character_situation = {
 			situation_type = dynastic_cycle
 			NOT = { situation_current_phase = situation_dynastic_cycle_phase_chaos }
 		}
+		has_tgp_dlc_trigger = yes
 		top_participant_group:dynastic_cycle ?= {
 			NOT = { participant_group_type = other_rulers }
 		}

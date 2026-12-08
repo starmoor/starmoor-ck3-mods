@@ -4,5 +4,5 @@ tags={
 	"Decisions"
 }
 name="Enhanced Shape the Dynastic Cycle decision"
-supported_version="1.18.*"
+supported_version="1.21.*"
 remote_file_id="3600469877"

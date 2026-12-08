@@ -1,4 +1,4 @@
-# common/messages/00_messages.txt
+﻿# common/messages/00_messages.txt
 # 新增事件type
 event_toast_effect_neutral_combined = {
 	icon = "generic_neutral_effect"

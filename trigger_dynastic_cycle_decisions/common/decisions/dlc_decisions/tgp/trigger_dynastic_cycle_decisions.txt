@@ -7,8 +7,10 @@
 		reference = "gfx/interface/illustrations/event_scenes/tgp_asia_throne_room.dds"
 	}
 	sort_order = 80
+	ai_check_interval = 0
 
 	is_shown = {
+		is_ai = no
 		any_character_situation = {
 			situation_type = dynastic_cycle
 			NOT = { situation_current_phase = situation_dynastic_cycle_phase_chaos }
@@ -298,24 +300,6 @@
 	}
 
 	effect = {
-		top_participant_group:dynastic_cycle ?= {
-	        if = {
-	        	limit = {
-	        		participant_group_type = hegemon_ruler
-	        	}
-	        	situation:dynastic_cycle.situation_participant_group:pro_hegemon_movement = {
-					save_scope_as = actors_movement
-				}
-	        }
-	        else = {
-				save_scope_as = actors_movement
-		    }
-		}
-		# scope:actors_movement = {
-		# 	petition_change_movement_power_effect = {
-		# 		VALUE = -200
-		# 	}
-		# }
 		situation:dynastic_cycle ?= {
 			switch = {
 				trigger = yes

@@ -5,6 +5,7 @@ choose_career_interaction = {
     ignores_pending_interaction_block = yes
     common_interaction = yes
     auto_accept = yes
+    send_options_exclusive = yes
     icon = palace_examination
 
     ai_will_do = {
@@ -68,6 +69,7 @@ manage_appointment_interaction = {
     ignores_pending_interaction_block = yes
     common_interaction = yes
     auto_accept = yes
+    send_options_exclusive = yes
     icon = palace_examination
 
     ai_will_do = {
